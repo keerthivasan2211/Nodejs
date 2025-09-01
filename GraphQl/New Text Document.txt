@@ -1,0 +1,152 @@
+1. Subscriptions
+Description: Allows real-time updates from the server, like notifications or live data (e.g., chat messages or updates).
+
+Example:
+
+graphql
+Copy
+Edit
+subscription {
+  newMessage {
+    content
+  }
+}
+2. Input Types
+Description: Used for passing structured data (like complex objects) into mutations or queries. Instead of passing simple arguments, you can define a specific format.
+
+Example:
+
+graphql
+Copy
+Edit
+input UserInput {
+  name: String!
+  email: String!
+}
+3. Directives
+Description: Allows you to conditionally include or skip parts of a query or mutation. It helps make queries more dynamic.
+
+Example:
+
+graphql
+Copy
+Edit
+query getUser($showEmail: Boolean!) {
+  user(id: "1") {
+    name
+    email @include(if: $showEmail)
+  }
+}
+4. Custom Scalar Types
+Description: Allows you to define your own types, like Date, URL, or any other custom data format.
+
+Example:
+
+graphql
+Copy
+Edit
+scalar Date
+5. Fragments
+Description: A way to reuse parts of a query or mutation to avoid repeating the same fields multiple times. Helps with efficiency.
+
+Example:
+
+graphql
+Copy
+Edit
+fragment userFields on User {
+  name
+  email
+}
+
+query getUser {
+  user(id: "1") {
+    ...userFields
+  }
+}
+6. Batch Queries
+Description: Allows sending multiple queries in a single request to reduce the number of network calls, improving efficiency.
+
+Example:
+
+graphql
+Copy
+Edit
+[
+  { query: "{ getUser(id: 1) { name } }" },
+  { query: "{ getUser(id: 2) { name } }" }
+]
+7. Persisted Queries
+Description: Allows you to store predefined queries on the server, sending only a hash of the query to improve performance and security.
+
+Example: Instead of sending the full query:
+
+graphql
+Copy
+Edit
+{
+  getUser(id: "1") {
+    name
+    email
+  }
+}
+You send a hash of the query (e.g., hash123) for improved performance.
+
+8. Authorization/Authentication
+Description: Verifies whether a user has permission to perform certain actions, like accessing a particular resource or executing a mutation.
+
+Example:
+
+js
+Copy
+Edit
+if (!user.isAdmin) throw new Error('Not authorized');
+9. Error Handling
+Description: Standardized error format for returning errors in a predictable way. GraphQL automatically includes an errors field in the response when something goes wrong.
+
+Example:
+
+json
+Copy
+Edit
+{
+  "errors": [
+    {
+      "message": "User not found",
+      "locations": [{"line": 3, "column": 5}],
+      "path": ["getUser"]
+    }
+  ]
+}
+10. Schema Stitching/Federation
+Description: Allows you to combine multiple GraphQL schemas into one unified API, which is useful when you have multiple services with their own GraphQL endpoints.
+
+Example: Combining two separate GraphQL schemas into one.
+
+One schema might handle users.
+
+Another schema might handle posts.
+
+These can be stitched together into one GraphQL API.
+
+11. Pagination
+Description: Helps to handle large datasets by breaking them into smaller chunks (pages), so you can load them progressively rather than all at once.
+
+Example:
+
+graphql
+Copy
+Edit
+query {
+  posts(first: 10, after: "cursor") {
+    edges {
+      node {
+        title
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
